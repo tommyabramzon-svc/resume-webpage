@@ -1,0 +1,111 @@
+<meta charset="utf-8" />
+<base href="/afs/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AFS · The Build Record</title>
+<meta name="description" content="Agentic Financial Solutions (AFS), documented step by step: every decision, every build, every error, recorded as it happened." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/timeline.css" />
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">AFS</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">The project</a>
+      <a href="#timeline">Timeline</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Documentation &nbsp;&middot;&nbsp; Since April 2026</p>
+        <h1 class="hero-name">Agentic Financial Solutions</h1>
+        <p class="hero-title">AFS, first called Solvec. A record of how it was built.</p>
+        <p class="hero-tagline">Kept by Tommy Abramzon, co-founder and Head of Business Development.</p>
+        <p class="hero-tagline">Our own trading algorithms, our own terminal, and our own market data. Each step taken, the problems hit along the way, and what was planned next.</p>
+        <div class="hero-actions">
+          <a href="#timeline" class="btn btn-primary">Go to the timeline</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ===================== INTRO ===================== -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>What we&rsquo;re building</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="about-grid">
+        <div class="prose reveal">
+          <p>Agentic Financial Solutions (AFS), first called Solvec, started in April 2026 as an AI trading bot and the platform around it. The bot was built to read live market data, make its own decisions and trade futures; the platform was how we ran it, watched it and checked its work.</p>
+          <p>From the start the system ran on our own Level-3 market data: order-by-order CME futures flow that we recorded ourselves, plus options positioning data from outside vendors. In September and October 2026 we bought and verified history going back to 2020, so the algorithms could be tested across more than five years of market rather than one.</p>
+          <p>By October 2026 the founders were building algorithms from the way they traded and testing them against that history, and the first of them had become <strong>profitable in backtests</strong>. Over the same weeks the terminal they ran on was rebuilt from top to bottom into a professional trading screen. No real capital had been traded at that point.</p>
+          <p>In late October the most honest test of all, a single run on months the algorithm had never seen, came back losing. November went into fixing what that exposed: honest fills, one algorithm improved one change at a time, and the market context David and Tommy built together: the gamma flip, regime detection and expected volatility.</p>
+          <p>This page lists the steps taken, in order, with the problems hit along the way.</p>
+        </div>
+        <dl class="facts reveal">
+          <div><dt>Started</dt><dd>April 2026</dd></div>
+          <div><dt>Founders</dt><dd>Three</dd></div>
+          <div><dt>Stage</dt><dd>Paper trading</dd></div>
+          <div><dt>Terminal</dt><dd>25 apps on live data</dd></div>
+          <div><dt>NQ order-by-order</dt><dd>Every session since May 2017</dd></div>
+          <div><dt>History back to</dt><dd>2010 (ES), 2015 (NQ)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== TIMELINE ===================== -->
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <h2>Timeline</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="controls reveal" id="controls">
+        <ul class="filters" id="filters" role="group" aria-label="Filter by track"></ul>
+        <div class="search">
+          <label class="skip-link" for="q">Search the record</label>
+          <input type="search" id="q" placeholder="Search the record…" autocomplete="off" />
+        </div>
+      </div>
+
+      <ol class="timeline" id="timeline-list"></ol>
+      <p class="tl-empty" id="tl-empty" hidden>Nothing matches that. Try a different word, or clear the filter.</p>
+
+      <div class="blank reveal" id="tl-blank" hidden>
+        <h3>No steps recorded yet</h3>
+        <p>Add entries to <code>js/timeline-data.js</code> and they appear here, grouped by month.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-eyebrow">Internal documentation</p>
+    <h2 class="footer-h">AFS build log</h2>
+    <p class="colophon">Last updated <span id="last-updated">22 November 2026</span></p>
+  </div>
+</footer>
+
+<script src="js/timeline-data.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/main.js"></script>

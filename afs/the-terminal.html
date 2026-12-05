@@ -1,0 +1,194 @@
+<meta charset="utf-8" />
+<base href="/afs/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The terminal · AFS build log</title>
+<meta name="description" content="Every tool in the AFS terminal, the backtesting engine behind it, and what the whole instrument is ultimately for." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/subpage.css" />
+
+<a class="skip-link" href="#tour">Skip to content</a>
+
+<header class="subnav">
+  <div class="subnav-inner">
+    <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+    <span class="subnav-name">AFS</span>
+  </div>
+</header>
+
+<section class="sub-hero">
+  <div class="sub-hero-inner">
+    <p class="sub-eyebrow">August &ndash; October 2026 &nbsp;·&nbsp; Product</p>
+    <h1 class="sub-title">The terminal</h1>
+    <p class="sub-sub">The tools, the backtesting engine, and what it is for.</p>
+    <div class="sub-lead">
+      <p>The terminal has two purposes.</p>
+      <p>First, to be the screen we <strong>trade our own capital through, manually</strong>, on our own data and our own tools.</p>
+      <p>Second, to <strong>inspect every section, strategy and aspect of the bot in full detail</strong>: understand why it did what it did, and make specific changes to it rather than broad ones. The aim is a bot with a real, profitable edge.</p>
+    </div>
+    <dl class="sub-meta">
+      <div><dt>Built</dt><dd>Aug &ndash; Oct 2026</dd></div>
+      <div><dt>Feed</dt><dd>Our own L3 capture</dd></div>
+      <div><dt>Apps, Oct 2026</dt><dd>25, all on live data</dd></div>
+      <div><dt>Stage</dt><dd>Paper, by design</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main class="tour" id="tour">
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">01</span><h2>The tools</h2></div>
+    <p class="lead">One panel per tool, all reading the same live order-by-order data. Some are tools a discretionary trader uses directly; others exist to show what the bot is reading.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span><h3>Footprint</h3>
+        <p>Built to David&rsquo;s DeepCharts spec: a six-tab settings panel where every control changes the render, plus the Imbalance Tracker, the boxes that extend to the right.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span><h3>Volume Profile</h3>
+        <p>A SESSIONS view of the last 5, 10, 20 or 40 sessions side by side on one price axis, with the POC and the 70% value area. Green is buying, red is selling, at every price.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span><h3>Market Profile / TPO</h3>
+        <p>The classic A B C D letters, one per 30-minute bracket, with single-print levels. Regular hours by default, drawn back-to-back with the overnight session.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">04</span><h3>Bookmap</h3>
+        <p>Resting depth as a heatmap over time, in the DeepCharts palette, with prints as filled discs measured against the bar rather than the canvas.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">05</span><h3>Depth ladder</h3>
+        <p>Individual resting orders in queue order. Only possible because the feed is order-by-order rather than aggregated depth.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">06</span><h3>Time &amp; sales, event tape</h3>
+        <p>Every print, and the events around them, budgeted per quarter-hour so a busy session cannot silently truncate.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">07</span><h3>Gamma / GEX</h3>
+        <p>Dealer positioning drawn as a measured map with its own error bars. The chain follows the contract (NDX for NQ, SPX for ES), and a regime change announces itself the moment it happens.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">08</span><h3>Options map</h3>
+        <p>The interval surface in exact time-by-strike coordinates, with a session band around the observed path.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">09</span><h3>Net Drift</h3>
+        <p>Cumulative options sentiment across a session: net call against net put premium, with the volume subchart that says whether a crossover means anything.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">10</span><h3>Macro</h3>
+        <p>Six context blocks: COT positioning, the release calendar, the 13F tape, IPOs, exchange sessions, and the ForexFactory calendar on our own filter.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">11</span><h3>Crash Lab</h3>
+        <p>A named crash reconstructed order by order: depth evaporation, sweep cascades, iceberg refills, the tick-rule tax. What Level-3 shows that nothing else can.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">12</span><h3>Backtest &amp; replay</h3>
+        <p>The engine below, reachable from the screen: run a strategy against the owned archive and replay the session that produced the result.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">02</span><h2>The revamp: September &ndash; October</h2></div>
+    <p class="lead">From <strong>23 September</strong> the whole terminal was reworked app by app, with one test: did it look and behave like the professional platforms we trade on? An audit on <strong>2 October</strong> opened every app on live data; all 25 worked.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span><h3>Price chart, TradingView-style</h3>
+        <p>One-click timeframes from 30 seconds to daily, past sessions drawn to the left of the live one, back-adjustment across contract rolls, and a chart that stayed where it was scrolled.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span><h3>DeepCharts-style profiles</h3>
+        <p>A volume profile drawn at the start of every session, in the DeepCharts colours, with naked POCs from earlier sessions and profiles over any stretch of history.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span><h3>Bookmap, rebuilt</h3>
+        <p>A full heatmap workbench copied from Elder Santis&rsquo; Bookmap course: resting orders over time, trades on top, delta pane, drawing tools and absorption marks.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">04</span><h3>Absorption</h3>
+        <p>Added 5 October. It showed every big aggressive order as a bubble on the chart, buys and sells in two blues, the way DeepCharts draws them. Built from a screen recording of how we read order flow.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">05</span><h3>Daily Outlook</h3>
+        <p>Added 5 October. At 09:15 ET it wrote the morning brief: gamma regime, where price sat against earlier value, and what kind of day to expect.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">06</span><h3>IV walls</h3>
+        <p>Added to the chart 20 September. Option-implied range lines from the NDX chain, drawn every day; over 8.5 years of backtests they marked the day&rsquo;s edges well.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">07</span><h3>The algorithms, on screen</h3>
+        <p>From 9 October, David&rsquo;s backtest page (Davo) and then Tommy&rsquo;s opened as windows inside the terminal, so a full backtest ran from the same screen we trade on.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">08</span><h3>Look and feel</h3>
+        <p>A new workspace, a dark layout, panels that could be hidden, a weekend mode showing the last real session, sign-in, and an install button that turned the terminal into a desktop app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">03</span><h2>Backtesting engine</h2></div>
+    <p class="lead">Expanded on <strong>29 August 2026</strong>. The engine now tests whether a result holds up, not only whether it was profitable in the past.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span><h3>Two fill models</h3>
+        <p>A second model exists to measure the first against. A strategy that only survives one set of fill assumptions has not been tested properly.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span><h3>Reality models</h3>
+        <p>Order latency and size feasibility. Bars carry volume, so a fill is checked against the size actually available.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span><h3>Walk-forward</h3>
+        <p>Validation on data the parameters never saw, rather than a single in-sample curve.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">04</span><h3>Monte Carlo</h3>
+        <p>Re-sequences the same trades into different orders and draws the range of equity curves they could produce.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">05</span><h3>Deflated Sharpe</h3>
+        <p>Bailey and L&oacute;pez de Prado: a Sharpe ratio discounted for the number of strategies tried. Sortino sits beside it.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">06</span><h3>Parallel sweeps</h3>
+        <p>Sweeps run across processes and return the same result.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2rem;">All of it is reachable from the terminal API, so a strategy is judged on the same screen as the market it traded rather than in a separate notebook.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">04</span><h2>Display rules</h2></div>
+    <p class="lead">Rules added after several defects where the screen showed something it had no data for.</p>
+    <ul class="bullets">
+      <li><strong>Every registered tool must fire on real data or declare why not.</strong> An inactive tool has to say it is inactive; a skipped check has to shout.</li>
+      <li><strong>Never paint an unobserved cell as measured zero.</strong> An adversarial audit caught the heatmap doing exactly this. On screen there was no difference between nothing resting at a price and not having looked.</li>
+      <li><strong>A tool the data cannot support is refused, not faked.</strong> Cross-instrument analysis was measured against the archive, found unsupportable, and the panel says so.</li>
+      <li><strong>Keep the promise the pane prints.</strong> If a panel states a coverage window, it holds to it or stops printing it.</li>
+      <li><strong>A green light is not proof.</strong> The header once read STREAMING in green while capture was down. The real check is whether files are being written right now.</li>
+    </ul>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">05</span><h2>Known gap: the fill model</h2></div>
+    <p class="lead">The engine fills a resting limit order whenever a bar touches the limit. A real resting order sits in a FIFO queue and fills only once enough volume trades <em>through</em> it. A touch that immediately reverses is a fill a real order would not get.</p>
+    <p class="lead">The error runs in the favourable direction, and it favours exactly the strategies we trade: fading with resting limits. Two fill models now run side by side so the difference is measurable. The fix is queue-aware fills built from the market-by-order archive we already own, where queue position, order age and size-ahead are all still present.</p>
+    <p class="lead">Recorded here because it is unresolved.</p>
+  </section>
+
+</main>
+
+<footer class="sub-footer">
+  <p>Part of the Agentic Financial Solutions (AFS) build log.</p>
+  <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+</footer>
+
+<script src="js/main.js"></script>

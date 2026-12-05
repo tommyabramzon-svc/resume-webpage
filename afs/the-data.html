@@ -1,0 +1,176 @@
+<meta charset="utf-8" />
+<base href="/afs/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How the data gets in · AFS build log</title>
+<meta name="description" content="Every live and historical market-data feed AFS runs on: where it comes from, what it costs, what we own outright, and what we are still renting." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/subpage.css" />
+
+<a class="skip-link" href="#tour">Skip to content</a>
+
+<header class="subnav">
+  <div class="subnav-inner">
+    <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+    <span class="subnav-name">AFS</span>
+  </div>
+</header>
+
+<section class="sub-hero">
+  <div class="sub-hero-inner">
+    <p class="sub-eyebrow">June &ndash; October 2026 &nbsp;·&nbsp; Data</p>
+    <h1 class="sub-title">How the data gets in</h1>
+    <p class="sub-sub">Where every live and historical feed comes from.</p>
+    <div class="sub-lead">
+      <p>AFS uses two classes of market data, and they arrive by different routes. <strong>Options positioning</strong> shows what dealers hold and where they have to hedge. <strong>Futures order flow</strong> shows what is happening in the order book itself.</p>
+      <p>The options data is bought from vendors. The futures order flow we record ourselves.</p>
+    </div>
+    <dl class="sub-meta">
+      <div><dt>Live options</dt><dd>QuantData &middot; MenthorQ</dd></div>
+      <div><dt>Live futures</dt><dd>Rithmic</dd></div>
+      <div><dt>Historical futures</dt><dd>Databento</dd></div>
+      <div><dt>Owned archive, Oct 2026</dt><dd>~64 months of NQ, back to 2020</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main class="tour" id="tour">
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">01</span><h2>Options data</h2></div>
+    <p class="lead">Our live raw option-chain data comes from <strong>QuantData</strong>, with some of <strong>MenthorQ</strong> alongside it. Between them they give us dealer positioning, net gamma and the other greeks, options flow classified toward the bid or the ask, dark-pool prints, and the levels traders actually watch, across QQQ, NDX, SPX and SPY.</p>
+    <p class="lead">Those feeds are <strong>index-only</strong>. There is no gold in them and nothing on CME futures options, which is a real limit on what the bot can currently see.</p>
+    <p class="lead">The intent is to replace both subscriptions. We are using them to learn the shape of the data well enough to <strong>engineer our own</strong>, then cancel them and produce our own options data rather than depending on outside vendors.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">02</span><h2>What we already own</h2></div>
+    <p class="lead">Replacing a vendor requires enough history to rebuild their numbers and check ours against theirs.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span>
+        <h3>Deep option-chain history</h3>
+        <p>QQQ chains going back to 1999, roughly 16.8 million rows, with bid, ask, volume, open interest, implied volatility and the full greeks per contract. Paid institutional data, held outright.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span>
+        <h3>Daily chains, current</h3>
+        <p>Full chains with greeks and IV per contract from 2024 to now, refreshed daily. This is the series that keeps a home-built surface honest against the present, not just the past.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span>
+        <h3>The vendor&rsquo;s own output, archived</h3>
+        <p>Around thirty derived metrics per day already pulled and stored: net gamma, delta, vanna, charm, premium, drift, skew. A ground truth to reconstruct against.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2rem;">Build the surface from the owned chains, compare it against what the vendor reported on the same day, and the subscription becomes optional.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">03</span><h2>Live futures data: the account chain</h2></div>
+    <p class="lead">Live market-by-order data requires three separate accounts, each doing a different job. All three had to be in place before any data arrived.</p>
+    <div class="flow steps">
+      <div class="flow-node">
+        <span class="fn-badge">1</span>
+        <h4>EdgeClear</h4>
+        <p>The broker. Where the account lives and where the Rithmic login is issued.</p>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <span class="fn-badge">2</span>
+        <h4>Dorman Trading</h4>
+        <p>The clearing firm standing behind the account at the exchange.</p>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <span class="fn-badge">3</span>
+        <h4>Rithmic</h4>
+        <p>The feed and the API. Order-by-order CME data now; the execution rail later.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:1.6rem;">Three things had to be requested <strong>by name</strong>, because none are switched on by default: the CME market-by-order entitlement, R&#124;API+ access enabled for self-developed software, and non-professional bundle rates.</p>
+    <p class="lead">Market-by-order on top of the standard depth feed costs <strong>nothing extra</strong>; the broker simply has to enable it.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">04</span><h2>Historical futures data</h2></div>
+    <p class="lead">Rithmic gives us the present. It has no deep history, so the past comes from <strong>Databento</strong>: market-by-order files covering NQ from April 2024 through 2026, plus ES and gold, running to roughly 111 GB.</p>
+    <p class="lead">Running both sources is deliberate. Two independent recordings of the same market allow <strong>cross-source checking</strong>: when our own capture and a vendor file both cover a session, each can be verified against the other.</p>
+    <p class="lead">Databento's own pricing also explains why we record for ourselves. Their live CME feed costs several times more once the <strong>non-display licence</strong> applies, which is what a bot reading the same feed requires.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">05</span><h2>Storage, and what we build from it</h2></div>
+    <p class="lead">Since <strong>4 August 2026</strong> the capture has run 24/7 on a dedicated eight-core box rather than anyone's laptop, recording NQ and ES order by order at <strong>8 to 16 GB per trading day</strong>, one partition per CME trade date. The bot itself runs on a separate machine, so a heavy capture can never starve the thing that trades.</p>
+    <p class="lead">Everything rolls into a single cloud archive, readable by all three founders through a read-only key scoped to that one bucket. Nothing anyone runs can damage it.</p>
+    <p class="lead">From that raw data we built a series no vendor sells us: <strong>top of book, 32 months, roughly two and a half unbroken years of NQ</strong>. Event-driven, one row per change in the best bid or ask, not sampled and not binned. A median of 105 microseconds between updates, 9 to 20 million rows per trading day, peaking at 4,545 updates per second. Because it was derived from full market-by-order, queue position, order age and size-ahead are all still recoverable from the source.</p>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">06</span><h2>What we added in September &ndash; October</h2></div>
+    <p class="lead">The algorithms needed more than one stretch of market to be tested on: one period to build on, another to check against, and months nobody had looked at for the final test. So the history was extended in every direction.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span>
+        <h3>~64 months of NQ order by order</h3>
+        <p>Collected by Lorenzo, 11 October: February to July 2020, all of 2022 and 2023, 2024 to mid-2026, plus our own live recording from August 2026. Lorenzo added August 2020 onward on 17 October.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span>
+        <h3>David&rsquo;s order-book archive</h3>
+        <p>73 GB of NQ order-book data, December 2020 to November 2025. Checked against our own tape, 98&ndash;99% of minutes matched to the tick. From 7 September the terminal&rsquo;s profiles reached back to December 2020.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span>
+        <h3>ES back to 2010</h3>
+        <p>ES one-minute bars from June 2010 to July 2025, aligned minute for minute with NQ, so NQ/ES comparisons could be read on both charts.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">04</span>
+        <h3>Order flow per minute</h3>
+        <p>Built from our own data for 1,212 sessions: aggressive buying, aggressive selling and the biggest orders on each side, every minute. Volume matched the existing bars on 579 of 579 sessions.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">05</span>
+        <h3>NDX options per strike</h3>
+        <p>Implied volatility and delta per strike on the NDX chain, from a feed we already paid for. It beat QQQ for work on NQ and became the basis for the IV walls and the gamma reading.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">06</span>
+        <h3>Sealed months</h3>
+        <p>Some months were kept untouched on purpose, so the final test of an algorithm would run on data it had never seen. Each could be used exactly once.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">07</span><h2>Three constraints to know about</h2></div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-num">01</span>
+        <h3>One Rithmic seat</h3>
+        <p>There is a single Rithmic ticker seat. A second capture logging in anywhere silently kicks the first off, and the local copy keeps filling up, looking healthy, while the real recording has stopped. Three or more concurrent logins also reclassifies the account as professional, at much higher rates.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">02</span>
+        <h3>Weekday files will not replay alone</h3>
+        <p>The order-book snapshot is sent when capture first connects, at the Sunday session open, not at the start of each day. Pull a normal weekday on its own and the book never rebuilds, every depth pane comes up empty, and it reads as broken when it is working exactly as designed.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-num">03</span>
+        <h3>Lost capture cannot be recovered</h3>
+        <p>Market data is a live recording, not a query. A minute that was never captured cannot be reconstructed from anything. This is why capture runs on a dedicated machine.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sub-footer">
+  <p>Part of the Agentic Financial Solutions (AFS) build log.</p>
+  <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+</footer>
+
+<script src="js/main.js"></script>

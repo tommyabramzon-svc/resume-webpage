@@ -1,0 +1,92 @@
+<meta charset="utf-8" />
+<base href="/afs/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>End-to-end bot and platform · AFS build log</title>
+<meta name="description" content="30 May 2026: the five screens behind AFS's end-to-end bot and platform: architecture, research corpus, algorithmic systems, risk sizing and macro." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/subpage.css" />
+
+<a class="skip-link" href="#tour">Skip to content</a>
+
+<header class="subnav">
+  <div class="subnav-inner">
+    <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+    <span class="subnav-name">AFS</span>
+  </div>
+</header>
+
+<section class="sub-hero">
+  <div class="sub-hero-inner">
+    <p class="sub-eyebrow">30 May 2026 &nbsp;·&nbsp; Platform</p>
+    <h1 class="sub-title">End-to-end bot and platform</h1>
+    <p class="sub-sub">The five screens shared in the 30 May post.</p>
+    <div class="sub-lead">
+      <p>Six weeks after the first post, the project (then called Solvec) was an <strong>end-to-end bot and platform</strong>: live market data in, decisions made, trades logged and labelled, all observable in real time. The Volume Profile Heatmap that had been the whole product in April was now one node inside it.</p>
+      <p>Five screens went out with that post. They are reproduced below at full size, because at feed resolution almost none of the detail survives.</p>
+    </div>
+    <dl class="sub-meta">
+      <div><dt>When</dt><dd>30 May 2026</dd></div>
+      <div><dt>Stage</dt><dd>Paper, by design</dd></div>
+      <div><dt>Screens</dt><dd>Five</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main class="tour" id="tour">
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">01</span><h2>System architecture</h2></div>
+    <p class="lead">Not a diagram made for the post, but a live view, where <strong>flow means real data movement, speed means intensity, and a frozen line means stale or inactive</strong>. The three founders sit across the top as lanes: Impleia the engineering side, Tommy and David the trading side.</p>
+    <figure class="shot">
+      <img src="assets/post3-system/01.jpg" alt="Live system architecture: Impleia, Tommy and David lanes above CBOE NDX, NQM6, IB Gateway, GCM6 and Hetzner; GEX pipeline into a strategy engine marked FLAT, with a kill switch beside it; PostgreSQL, NAV tracker and events table below; FastAPI, dashboard and chatbot at the bottom." loading="lazy" />
+      <figcaption>Market feeds and the IB gateway at the top, the GEX pipeline running into a strategy engine that reads <strong>FLAT</strong>, and the kill switch sitting directly beside it. Storage, NAV tracking and the events table underneath; the API, dashboard and chatbot at the base.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">02</span><h2>The research corpus</h2></div>
+    <p class="lead">The layer that decides what survives. The post described validating the strategy against the academic literature &ldquo;instead of trusting our own assumptions&rdquo;. This is that corpus, searchable, with every paper classified.</p>
+    <figure class="shot">
+      <img src="assets/post3-system/02.jpg" alt="Quant literature screen: 2,740 papers, corpus composition donut, source split, search interface, and paper cards for Sharpe 1964 and Heston 1993." loading="lazy" />
+      <figcaption><strong>2,740 papers</strong>, every link resolving to its source. By theme: microstructure &amp; flow 714, volatility &amp; options 656, statistics &amp; risk 409, markets &amp; assets 367, strategies &amp; factors 245, liquidity 208, ML &amp; signals 141. By source: <strong>arXiv q-fin preprints 1,183 (43%), peer-reviewed journal papers 1,158 (42%), SSRN working papers 399 (15%)</strong>. Sharpe&rsquo;s 1964 CAPM paper and Heston&rsquo;s 1993 stochastic-volatility paper are both in it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">03</span><h2>Algorithmic systems</h2></div>
+    <p class="lead">Volatility surfaces and the order book, side by side. The shape of the market the strategy engine is reasoning over.</p>
+    <figure class="shot">
+      <img src="assets/post3-system/03.jpg" alt="Algorithmic systems screen: three-dimensional volatility surfaces and a price-level depth ladder." loading="lazy" />
+      <figcaption>Three surfaces and a depth ladder at price levels 694&ndash;705.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">04</span><h2>Risk and sizing</h2></div>
+    <p class="lead">The quant desk from the post: <strong>Bayesian win-rate estimation and Kelly sizing</strong>, so the maths says when there is enough data to trust an edge, rather than conviction saying it.</p>
+    <figure class="shot">
+      <img src="assets/post3-system/04.jpg" alt="Risk and sizing analytics: a win-rate distribution and a Kelly sizing curve with an optimum marked." loading="lazy" />
+      <figcaption>A win-rate distribution on the left, the sizing curve on the right with its optimum marked.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tour-item reveal">
+    <div class="tour-head"><span class="tour-num">05</span><h2>Macro engine</h2></div>
+    <p class="lead">The macro engine. The post called context &ldquo;the edge a retail bot doesn&rsquo;t have&rdquo;. This is the yield curve half of it, nominal against inflation-protected.</p>
+    <figure class="shot">
+      <img src="assets/post3-system/05.jpg" alt="US Treasury yield curve screen: live nominal versus TIPS curves, nominal and real yield tables, key spreads and breakeven inflation." loading="lazy" />
+      <figcaption>Live nominal versus TIPS curves, the spreads beside them, and breakeven inflation at 2.52% and 2.38%. Curve shape flagged <strong>NORMAL</strong>: upward sloping, term premium positive.</figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<footer class="sub-footer">
+  <p>Part of the Agentic Financial Solutions (AFS) build log.</p>
+  <a class="back-link" href="index.html#timeline"><span aria-hidden="true">&larr;</span> Back to the timeline</a>
+</footer>
+
+<script src="js/main.js"></script>
